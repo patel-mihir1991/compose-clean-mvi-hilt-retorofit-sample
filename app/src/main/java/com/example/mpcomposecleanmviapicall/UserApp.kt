@@ -1,7 +1,6 @@
-package com.example.mpcomposecleanmviapicall.data
+package com.example.mpcomposecleanmviapicall
 
 import android.app.Application
-import dagger.hilt.android.AndroidEntryPoint
 import dagger.hilt.android.HiltAndroidApp
 
 @HiltAndroidApp

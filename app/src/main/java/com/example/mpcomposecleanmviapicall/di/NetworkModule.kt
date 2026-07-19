@@ -1,6 +1,6 @@
 package com.example.mpcomposecleanmviapicall.di
 
-import com.example.mpcomposecleanmviapicall.data.repository.UserApi
+import com.example.mpcomposecleanmviapicall.data.remote.api.UserApi
 import com.example.mpcomposecleanmviapicall.data.repository.UserRepositoryImpl
 import com.example.mpcomposecleanmviapicall.domain.repository.UserRepository
 import dagger.Module
@@ -30,7 +30,7 @@ object NetworkModule {
     @Singleton
     fun provideApi(
         retrofit: Retrofit
-    ):UserApi {
+    ): UserApi {
         return retrofit.create(UserApi::class.java)
     }
 

@@ -1,13 +1,14 @@
 package com.example.mpcomposecleanmviapicall.presentation.navigation
 
 import androidx.compose.runtime.Composable
-import androidx.navigation.NavController
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.mpcomposecleanmviapicall.presentation.users.UserDetailScreen
 import com.example.mpcomposecleanmviapicall.presentation.users.UserScreen
 
+@Preview(showBackground = true)
 @Composable
 fun AppNavigation(){
     val navController = rememberNavController()
@@ -24,7 +25,7 @@ fun AppNavigation(){
 
         composable("${Routes.USER_DETAIL}/{userId}"){ arg ->
             val userId = arg.arguments?.getString("userId")!!
-            UserDetailScreen(userId)
+            UserDetailScreen(userId,navController)
         }
     }
 }

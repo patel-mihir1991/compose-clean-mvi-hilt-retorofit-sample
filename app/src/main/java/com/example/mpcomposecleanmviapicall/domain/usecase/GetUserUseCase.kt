@@ -1,4 +1,4 @@
-package com.example.mpcomposecleanmviapicall.usecase
+package com.example.mpcomposecleanmviapicall.domain.usecase
 
 import com.example.mpcomposecleanmviapicall.domain.model.User
 import com.example.mpcomposecleanmviapicall.domain.repository.UserRepository
