@@ -1,4 +1,4 @@
-package com.example.mpcomposecleanmviapicall.presentation.users
+package com.example.mpcomposecleanmviapicall.presentation.users.list
 
 import com.example.mpcomposecleanmviapicall.domain.model.User
 

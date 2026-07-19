@@ -1,10 +1,10 @@
 package com.example.mpcomposecleanmviapicall.presentation.users
 
-import androidx.compose.runtime.collectAsState
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.mpcomposecleanmviapicall.domain.model.User
 import com.example.mpcomposecleanmviapicall.domain.usecase.GetUserUseCase
+import com.example.mpcomposecleanmviapicall.presentation.users.list.UserIntent
+import com.example.mpcomposecleanmviapicall.presentation.users.list.UserState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
