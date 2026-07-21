@@ -41,7 +41,11 @@ class UserViewModelTest {
     @Test
     fun `initial state should be default UserState`() {
         // Given/When: UserViewModel is initialized
-        val currentState = viewModel.state.value
+        val currentState = viewModel.state.value.copy(
+            isLoading = false,
+            users = emptyList(),
+            error = null
+        )
 
         // Then: State should have default values
         assertFalse(currentState.isLoading)

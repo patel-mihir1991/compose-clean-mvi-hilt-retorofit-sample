@@ -2,6 +2,7 @@ package com.example.mpcomposecleanmviapicall.presentation.users
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.mpcomposecleanmviapicall.domain.model.User
 import com.example.mpcomposecleanmviapicall.domain.usecase.GetUserUseCase
 import com.example.mpcomposecleanmviapicall.presentation.users.list.UserIntent
 import com.example.mpcomposecleanmviapicall.presentation.users.list.UserState
@@ -19,6 +20,10 @@ class UserViewModel @Inject constructor(
 
     private val _state = MutableStateFlow(UserState())
     val state : StateFlow<UserState> = _state.asStateFlow()
+
+    init {
+        processIntent(UserIntent.LoadUsers)
+    }
 
     fun processIntent(userIntent: UserIntent){
         when(userIntent){

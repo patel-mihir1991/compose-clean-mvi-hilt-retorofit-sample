@@ -14,14 +14,18 @@ hilt = "2.51.1"
 retrofit = "2.11.0"
 okhttp = "4.12.0"
 gson = "2.11.0"
-mockk = "1.13.11"
-coroutinesTest = "1.8.1"
-turbine = "1.1.0"
+
+# Unit Test
+unit = "4.13.2"
+mockk = "1.13.12"
+coroutinesTest = "1.7.3"
+turbine = "1.0.0"
+coreTesting = "2.2.0"
+androidxTestCore = "1.6.1"
+truth = "1.4.4"
+
 
 [libraries]
-mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
-kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutinesTest" }
-turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
@@ -52,6 +56,16 @@ okhttp = { module = "com.squareup.okhttp3:okhttp", version.ref = "okhttp" }
 hilt-navigation-compose = { module = "androidx.hilt:hilt-navigation-compose", version.ref = "hiltNavigationCompose" }
 # Logging Interceptor
 okhttp-logging = { module = "com.squareup.okhttp3:logging-interceptor", version.ref = "okhttp" }
+
+#Unit test
+unit = { module = "junit:junit", version.ref = "junit" }
+mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutinesTest" }
+turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }
+androidx-core-testing = { module = "androidx.arch.core:core-testing", version.ref = "coreTesting" }
+androidx-test-core = { module = "androidx.test:core", version.ref = "androidxTestCore" }
+truth = { module = "com.google.truth:truth", version.ref = "truth" }
+
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }

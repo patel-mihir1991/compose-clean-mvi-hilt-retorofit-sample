@@ -90,4 +90,13 @@ dependencies {
 
     implementation(libs.hilt.navigation.compose)
 
+    //unit test
+    testImplementation(libs.mockk)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.turbine)
+    testImplementation(libs.androidx.core.testing)
+    testImplementation(libs.androidx.test.core)
+    testImplementation(libs.truth)
+
+
 }
