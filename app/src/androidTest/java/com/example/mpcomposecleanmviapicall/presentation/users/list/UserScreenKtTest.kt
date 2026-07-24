@@ -20,7 +20,7 @@ import org.junit.Rule
 import org.junit.Test
 
 
-class UserScreenKtTest{
+class UserScreenKtTest {
     @get:Rule
     val composeTestRule = createComposeRule()
     private lateinit var testNavController: TestNavHostController
@@ -32,135 +32,97 @@ class UserScreenKtTest{
     }
 
     @Test
-    fun loadState_shouldDisplayProgress(){
+    fun loadState_shouldDisplayProgress() {
         composeTestRule.setContent {
             testNavController = createNavController(LocalContext.current)
             UserScreenContent(
-                state = UserState(
-                    isLoading = true
-                ),
-                navController = testNavController
+                state = UserState.Loading, navController = testNavController
             )
         }
 
-        composeTestRule
-            .onNodeWithTag("progress")
-            .assertExists()
-            .assertIsDisplayed()
+        composeTestRule.onNodeWithTag("progress").assertExists().assertIsDisplayed()
     }
 
     @Test
-    fun errorState_shouldDisplayError(){
+    fun errorState_shouldDisplayError() {
         composeTestRule.setContent {
             testNavController = createNavController(LocalContext.current)
             UserScreenContent(
-                state = UserState(
-                    error = "Server Error"
-                ),
-                testNavController
+                state = UserState.Error(message = "Server Error"), testNavController
             )
         }
 
-        composeTestRule
-            .onNodeWithTag("errorMessage")
-            .assertExists()
-            .assertTextEquals("Server Error")
-            .assertIsDisplayed()
+        composeTestRule.onNodeWithTag("errorMessage").assertExists()
+            .assertTextEquals("Server Error").assertIsDisplayed()
 
-        composeTestRule
-            .onNodeWithText("Server Error")
-            .assertExists()
+        composeTestRule.onNodeWithText("Server Error").assertExists()
     }
 
     @Test
-    fun successState_shouldDisplayUser(){
+    fun successState_shouldDisplayUser() {
         val usersList = listOf(
             User(
-                id = 1,
-                name = "Mihir",
-                email = "mihir@gmail.com"
-            ),
-            User(
-                id = 2,
-                name = "Mehul",
-                email = "mehul@gmail.com"
+                id = 1, name = "Mihir", email = "mihir@gmail.com"
+            ), User(
+                id = 2, name = "Mehul", email = "mehul@gmail.com"
             )
         )
 
         composeTestRule.setContent {
             testNavController = createNavController(LocalContext.current)
             UserScreenContent(
-                state = UserState(
-                    users = usersList
-                ),
-                testNavController
+                state = UserState.Success(
+                    userList = usersList
+                ), testNavController
             )
         }
 
-        composeTestRule
-            .onNodeWithText("Mihir")
-            .assertExists()
+        composeTestRule.onNodeWithText("Mihir").assertExists()
 
-        composeTestRule
-            .onNodeWithText("mihir@gmail.com")
-            .assertExists()
+        composeTestRule.onNodeWithText("mihir@gmail.com").assertExists()
     }
 
     @Test
-    fun successState_shouldShowCorrectNumberOfCards(){
+    fun successState_shouldShowCorrectNumberOfCards() {
         val usersList = listOf(
             User(
-                id = 1,
-                name = "Mihir",
-                email = "mihir@gmail.com"
-            ),
-            User(
-                id = 2,
-                name = "Mehul",
-                email = "mehul@gmail.com"
+                id = 1, name = "Mihir", email = "mihir@gmail.com"
+            ), User(
+                id = 2, name = "Mehul", email = "mehul@gmail.com"
             )
         )
         composeTestRule.setContent {
             testNavController = createNavController(LocalContext.current)
             UserScreenContent(
-                state = UserState(
-                    users = usersList
+                state = UserState.Success(
+                    userList = usersList
                 ), navController = testNavController
             )
         }
 
-        composeTestRule
-            .onAllNodesWithTag("userCard")
-            .assertCountEquals(2)
+        composeTestRule.onAllNodesWithTag("userCard").assertCountEquals(2)
     }
 
     @Test
-    fun lazyColumn_shouldScroll(){
+    fun lazyColumn_shouldScroll() {
         val usersList = (1..100).map {
             User(
-                id = it,
-                name = "User $it",
-                email = "user$it@gmail.com"
+                id = it, name = "User $it", email = "user$it@gmail.com"
             )
         }
 
-        composeTestRule.setContent{
+        composeTestRule.setContent {
             testNavController = createNavController(LocalContext.current)
             UserScreenContent(
-                state = UserState(
-                    users = usersList
-                ),
-                testNavController
+                state = UserState.Success(
+                    userList = usersList
+                ), testNavController
             )
         }
 
-        composeTestRule
-            .onNodeWithTag("userList")
-            .performScrollToNode(
-                hasText("User 99")
-            )
-        composeTestRule
-            .onNodeWithText("User 99")
-            .assertIsDisplayed()
+        composeTestRule.onNodeWithTag("userList").performScrollToNode(
+            hasText("User 99")
+        )
+        composeTestRule.onNodeWithText("User 99").assertIsDisplayed()
     }
 }

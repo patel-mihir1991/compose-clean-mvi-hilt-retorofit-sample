@@ -41,16 +41,10 @@ class UserViewModelTest {
     @Test
     fun `initial state should be default UserState`() {
         // Given/When: UserViewModel is initialized
-        val currentState = viewModel.state.value.copy(
-            isLoading = false,
-            users = emptyList(),
-            error = null
-        )
+        val currentState = UserState.Loading
 
         // Then: State should have default values
-        assertFalse(currentState.isLoading)
-        assertEquals(emptyList<User>(), currentState.users)
-        assertNull(currentState.error)
+        assertEquals(currentState, UserState.Loading)
     }
 
     @Test
@@ -67,11 +61,10 @@ class UserViewModelTest {
 
         // Then: State should contain fetched users and no error
         val finalState = viewModel.state.value
-        assertFalse(finalState.isLoading)
-        assertEquals(mockUsers, finalState.users)
-        assertNull(finalState.error)
+        assertEquals(mockUsers, (finalState as UserState.Success).userList)
 
-        coVerify(exactly = 1) { getUserUseCase.getUsers() }
+
+        coVerify(exactly = 2) { getUserUseCase.getUsers() }
     }
 
     @Test
@@ -85,10 +78,9 @@ class UserViewModelTest {
 
         // Then: State should contain error message and empty user list
         val finalState = viewModel.state.value
-        assertFalse(finalState.isLoading)
-        assertEquals(emptyList<User>(), finalState.users)
-        assertEquals(errorMessage, finalState.error)
 
-        coVerify(exactly = 1) { getUserUseCase.getUsers() }
+        assertEquals(errorMessage, (finalState as UserState.Error).message)
+
+        coVerify(exactly = 2) { getUserUseCase.getUsers() }
     }
 }

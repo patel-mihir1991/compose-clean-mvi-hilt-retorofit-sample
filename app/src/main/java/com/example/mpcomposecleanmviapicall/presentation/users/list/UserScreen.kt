@@ -39,8 +39,7 @@ fun UserScreen(
     val state by viewModel.state.collectAsState()
 
     UserScreenContent(
-        state = state,
-        navController = navController
+        state = state, navController = navController
     )
 }
 
@@ -60,8 +59,8 @@ fun UserScreenContent(
                 .fillMaxSize()
                 .padding(padding)
         ) {
-            when {
-                state.isLoading -> {
+            when (state) {
+                is UserState.Loading -> {
                     CircularProgressIndicator(
                         modifier = Modifier
                             .align(Alignment.Center)
@@ -69,15 +68,13 @@ fun UserScreenContent(
                     )
                 }
 
-                state.error != null -> {
+                is UserState.Error -> {
                     Text(
-                        text = state.error,
-                        modifier = Modifier
-                            .testTag("errorMessage")
+                        text = state.message, modifier = Modifier.testTag("errorMessage")
                     )
                 }
 
-                else -> {
+                is UserState.Success -> {
                     val listState = rememberSaveable(
                         saver = LazyListState.Saver
                     ) {
@@ -85,10 +82,9 @@ fun UserScreenContent(
                     }
 
                     LazyColumn(
-                        state = listState,
-                        modifier = Modifier.testTag("userList")
+                        state = listState, modifier = Modifier.testTag("userList")
                     ) {
-                        items(state.users) { user ->
+                        items(state.userList) { user ->
                             UserItem(user, onClick = {
                                 navController.navigate(Routes.userDetail(user.id.toString()))
                             })
