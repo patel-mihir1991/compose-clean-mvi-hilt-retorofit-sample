@@ -23,6 +23,7 @@ turbine = "1.0.0"
 coreTesting = "2.2.0"
 androidxTestCore = "1.6.1"
 truth = "1.4.4"
+navigation = "2.7.7"
 
 
 [libraries]
@@ -65,6 +66,10 @@ turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }
 androidx-core-testing = { module = "androidx.arch.core:core-testing", version.ref = "coreTesting" }
 androidx-test-core = { module = "androidx.test:core", version.ref = "androidxTestCore" }
 truth = { module = "com.google.truth:truth", version.ref = "truth" }
+
+androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigation" }
+
+androidx-navigation-testing = { group = "androidx.navigation", name = "navigation-testing", version.ref = "navigation" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

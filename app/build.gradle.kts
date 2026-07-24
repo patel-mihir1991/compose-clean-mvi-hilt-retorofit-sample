@@ -98,5 +98,9 @@ dependencies {
     testImplementation(libs.androidx.test.core)
     testImplementation(libs.truth)
 
+    implementation(libs.androidx.navigation.compose)
+
+    androidTestImplementation(libs.androidx.navigation.testing)
+
 
 }

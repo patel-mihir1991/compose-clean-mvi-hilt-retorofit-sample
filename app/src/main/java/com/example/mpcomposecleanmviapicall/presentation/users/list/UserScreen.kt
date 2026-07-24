@@ -22,6 +22,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
@@ -29,88 +30,95 @@ import com.example.mpcomposecleanmviapicall.domain.model.User
 import com.example.mpcomposecleanmviapicall.presentation.navigation.Routes
 import com.example.mpcomposecleanmviapicall.presentation.users.UserViewModel
 
-@OptIn(ExperimentalMaterial3Api::class)
+
 @Composable
 fun UserScreen(
     navController: NavController,
     viewModel: UserViewModel = hiltViewModel(),
-){
-    val state  by viewModel.state.collectAsState()
+) {
+    val state by viewModel.state.collectAsState()
 
-    /*LaunchedEffect(Unit) {
-        viewModel.processIntent(UserIntent.LoadUsers)
-    }*/
+    UserScreenContent(
+        state = state,
+        navController = navController
+    )
+}
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = {
-                    Text("Users")
-                }
-            )
-        }
-    ){ padding ->
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun UserScreenContent(
+    state: UserState,
+    navController: NavController,
+) {
+    Scaffold(topBar = {
+        TopAppBar(title = {
+            Text("Users")
+        })
+    }) { padding ->
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
-        ){
-            when{
-                state.isLoading ->{
-                    CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
-                }
-
-                state.error != null ->{
-                    Text(
-                        text = state.error!!
+        ) {
+            when {
+                state.isLoading -> {
+                    CircularProgressIndicator(
+                        modifier = Modifier
+                            .align(Alignment.Center)
+                            .testTag("progress")
                     )
                 }
 
-                else ->{
-                    val listState  = rememberSaveable(
+                state.error != null -> {
+                    Text(
+                        text = state.error,
+                        modifier = Modifier
+                            .testTag("errorMessage")
+                    )
+                }
+
+                else -> {
+                    val listState = rememberSaveable(
                         saver = LazyListState.Saver
-                    ){
+                    ) {
                         LazyListState()
                     }
 
-                    LazyColumn(state = listState){
-                        items(state.users) {user->
-                            UserItem(user,
-                                onClick = {
-                                    navController.navigate(Routes.userDetail(user.id.toString()))
-                                })
+                    LazyColumn(
+                        state = listState,
+                        modifier = Modifier.testTag("userList")
+                    ) {
+                        items(state.users) { user ->
+                            UserItem(user, onClick = {
+                                navController.navigate(Routes.userDetail(user.id.toString()))
+                            })
                         }
                     }
                 }
             }
         }
     }
-
 }
 
 @Composable
 fun UserItem(
-    user: User,
-    onClick: (User) -> Unit
-){
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(8.dp)
-            .clickable {
-                onClick(user)
-            }
-    ) {
+    user: User, onClick: (User) -> Unit
+) {
+    Card(modifier = Modifier
+        .fillMaxWidth()
+        .padding(8.dp)
+        .testTag("userCard")
+        .clickable {
+            onClick(user)
+        }) {
         Column(
             modifier = Modifier.padding(16.dp)
         ) {
             Text(
-                text = user.name,
-                style = MaterialTheme.typography.titleMedium
+                text = user.name, style = MaterialTheme.typography.titleMedium
             )
             Text(
-                text = user.email,
-                style = MaterialTheme.typography.labelMedium
+                text = user.email, style = MaterialTheme.typography.labelMedium
             )
         }
     }
